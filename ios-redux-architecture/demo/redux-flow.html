@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redux Flow Explorer</title>
+<meta name="description" content="Dispatch ShopList actions and step through the Redux flow on iOS: view, logging, API and persistence middleware, reducer, new state, and the UIKit and SwiftUI screens that subscribe to it.">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #eef0f4; --text: #16181d; --muted: #5b6270;
+  --border: #d9dde5; --accent: #4f46e5; --accent-ink: #ffffff; --code-bg: #f1f3f7;
+  --lane-view: #2563eb; --lane-mw: #9333ea; --lane-reducer: #d97706; --lane-state: #dc2626;
+  --lane-ui: #16a34a; --lane-task: #0891b2;
+  --added: #dcfce7; --added-ink: #166534;
+  --phone-frame: #1c1d21; --phone-screen: #ffffff; --phone-text: #111; --phone-muted: #6b7280; --phone-sep: #e5e7eb;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115; --surface: #171a20; --surface-2: #1f232b; --text: #e8eaef; --muted: #9aa3b2;
+    --border: #2b303a; --accent: #818cf8; --accent-ink: #0f1115; --code-bg: #1d2129;
+    --lane-view: #60a5fa; --lane-mw: #c084fc; --lane-reducer: #fbbf24; --lane-state: #f87171;
+    --lane-ui: #4ade80; --lane-task: #22d3ee;
+    --added: #14532d; --added-ink: #bbf7d0;
+    --phone-frame: #000; --phone-screen: #0b0b0d; --phone-text: #f2f2f7; --phone-muted: #8e8e93; --phone-sep: #2c2c2e;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1115; --surface: #171a20; --surface-2: #1f232b; --text: #e8eaef; --muted: #9aa3b2;
+  --border: #2b303a; --accent: #818cf8; --accent-ink: #0f1115; --code-bg: #1d2129;
+  --lane-view: #60a5fa; --lane-mw: #c084fc; --lane-reducer: #fbbf24; --lane-state: #f87171;
+  --lane-ui: #4ade80; --lane-task: #22d3ee;
+  --added: #14532d; --added-ink: #bbf7d0;
+  --phone-frame: #000; --phone-screen: #0b0b0d; --phone-text: #f2f2f7; --phone-muted: #8e8e93; --phone-sep: #2c2c2e;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+code, pre, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+header h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+header p { margin: 0 0 18px; color: var(--muted); max-width: 780px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); padding: 14px; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toolbar + .toolbar { margin-top: 10px; }
+.toolbar .label { font-size: 13px; color: var(--muted); margin-right: 4px; }
+button {
+  font: inherit; font-size: 14px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  padding: 6px 12px; border-radius: 8px; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.task { border-color: var(--lane-task); color: var(--lane-task); background: transparent; }
+.pending { font-size: 13px; color: var(--lane-task); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Pipeline */
+.pipeline { display: flex; flex-direction: column; gap: 6px; }
+.lane {
+  display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 10px; align-items: stretch;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); padding: 8px 10px 8px 0;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.lane .bar { border-radius: 0 4px 4px 0; background: var(--c); opacity: .5; }
+.lane .name { font-weight: 600; font-size: 14px; }
+.lane .name small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.lane .note { font-size: 13px; color: var(--muted); min-height: 1.4em; overflow-wrap: anywhere; }
+.lane.active { border-color: var(--c); background: var(--surface); transform: translateX(4px); }
+.lane.active .bar { opacity: 1; }
+.lane.active .note { color: var(--text); }
+.lane.done .bar { opacity: .85; }
+.arrow { text-align: center; color: var(--muted); font-size: 12px; line-height: 1; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+.explain { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--code-bg); border-radius: 0 8px 8px 0; font-size: 14px; }
+.explain code { font-size: 12.5px; background: transparent; }
+.explain pre { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; }
+.progress { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* Phones */
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 420px) { .phones { grid-template-columns: minmax(0, 1fr); } }
+.phone { background: var(--phone-frame); border-radius: 26px; padding: 9px; transition: box-shadow .2s ease; }
+.phone.flash { box-shadow: 0 0 0 3px var(--lane-ui); }
+.screen { background: var(--phone-screen); color: var(--phone-text); border-radius: 18px; min-height: 270px; padding: 12px 10px; font-size: 13px; }
+.screen .tag { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--phone-muted); }
+.screen h3 { margin: 2px 0 8px; font-size: 17px; }
+.seg { display: flex; border: 1px solid var(--phone-sep); border-radius: 7px; overflow: hidden; margin-bottom: 8px; }
+.seg span { flex: 1; text-align: center; font-size: 11px; padding: 3px 0; }
+.seg span.on { background: var(--lane-view); color: #fff; }
+.row { display: flex; justify-content: space-between; padding: 6px 2px; border-bottom: 1px solid var(--phone-sep); }
+.row.bought { color: var(--phone-muted); }
+.row .check { color: var(--lane-view); }
+.empty { color: var(--phone-muted); text-align: center; padding: 24px 0; }
+.spinner { color: var(--phone-muted); font-size: 12px; margin-bottom: 4px; }
+.meter { height: 6px; background: var(--phone-sep); border-radius: 3px; overflow: hidden; margin: 4px 0 10px; }
+.meter > div { height: 100%; background: var(--lane-ui); transition: width .3s ease; }
+.btnline { color: var(--lane-state); font-size: 12px; margin-top: 10px; }
+.btnline.blue { color: var(--lane-view); }
+.btnline.off { opacity: .4; }
+.stale { font-size: 11px; color: var(--phone-muted); margin-top: 8px; font-style: italic; }
+
+/* State & log */
+pre.state { margin: 0; background: var(--code-bg); border-radius: 8px; padding: 10px; font-size: 12.5px; line-height: 1.45; overflow-x: auto; }
+pre.state .chg { background: var(--added); color: var(--added-ink); border-radius: 3px; }
+.log { background: var(--code-bg); border-radius: 8px; padding: 10px; font-size: 12.5px; max-height: 210px; overflow-y: auto; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.log .act { color: var(--lane-mw); }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Redux Flow Explorer</h1>
+    <p>Dispatch an action from the ShopList sample and step through what the store does with it: the middleware chain, the reducer, the new state, and the two screens (UIKit and SwiftUI) subscribed to the same store. Each screen only changes when the store notifies it.</p>
+  </header>
+
+  <section class="card">
+    <div class="toolbar">
+      <span class="label">Dispatch:</span>
+      <button data-act="loadItems">.loadItems</button>
+      <button data-act="addApples">.add("Apples")</button>
+      <button data-act="toggleMilk">.toggleItem(Milk)</button>
+      <button data-act="filterToBuy">.setFilter(.toBuy)</button>
+      <button data-act="filterAll">.setFilter(.all)</button>
+      <button data-act="clearBought">.clearBought</button>
+    </div>
+    <div class="toolbar">
+      <button class="primary" id="next">Next step ▸</button>
+      <button id="play">Auto-play</button>
+      <button id="reset">Reset</button>
+      <button class="task" id="deliver" hidden>Deliver server response</button>
+      <span class="pending" id="pendingNote"></span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Inside <code>store.dispatch</code></h2>
+      <div class="pipeline" id="pipeline">
+        <div class="lane" data-lane="view" style="--c: var(--lane-view)"><div class="bar"></div><div><div class="name">View<small>UIKit / SwiftUI handler</small></div><div class="note"></div></div></div>
+        <div class="lane" data-lane="task" style="--c: var(--lane-task)"><div class="bar"></div><div><div class="name">Task<small>async work started by middleware</small></div><div class="note"></div></div></div>
+        <div class="arrow">dispatch(action) ▾</div>
+        <div class="lane" data-lane="logging" style="--c: var(--lane-mw)"><div class="bar"></div><div><div class="name">loggingMiddleware<small>outermost</small></div><div class="note"></div></div></div>
+        <div class="arrow">next ▾</div>
+        <div class="lane" data-lane="api" style="--c: var(--lane-mw)"><div class="bar"></div><div><div class="name">apiMiddleware</div><div class="note"></div></div></div>
+        <div class="arrow">next ▾</div>
+        <div class="lane" data-lane="persistence" style="--c: var(--lane-mw)"><div class="bar"></div><div><div class="name">persistenceMiddleware</div><div class="note"></div></div></div>
+        <div class="arrow">next ▾</div>
+        <div class="lane" data-lane="reducer" style="--c: var(--lane-reducer)"><div class="bar"></div><div><div class="name">appReducer<small>pure function</small></div><div class="note"></div></div></div>
+        <div class="arrow">state = … ▾</div>
+        <div class="lane" data-lane="state" style="--c: var(--lane-state)"><div class="bar"></div><div><div class="name">Store.state<small>the only write</small></div><div class="note"></div></div></div>
+        <div class="arrow">notify ▾</div>
+        <div class="split">
+          <div class="lane" data-lane="uikit" style="--c: var(--lane-ui)"><div class="bar"></div><div><div class="name">UIKit subscriber</div><div class="note"></div></div></div>
+          <div class="lane" data-lane="swiftui" style="--c: var(--lane-ui)"><div class="bar"></div><div><div class="name">SwiftUI observer</div><div class="note"></div></div></div>
+        </div>
+      </div>
+      <div class="explain" id="explain">Pick an action above, then press <b>Next step</b> (or Auto-play).</div>
+      <div class="progress" id="progress"></div>
+    </section>
+
+    <div class="stack">
+      <section class="card">
+        <h2>Both tabs, one store</h2>
+        <div class="phones">
+          <div class="phone" id="phoneList"><div class="screen" id="screenList"></div></div>
+          <div class="phone" id="phoneSummary"><div class="screen" id="screenSummary"></div></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>AppState <span id="stateNote" style="text-transform:none;letter-spacing:0"></span></h2>
+        <pre class="state" id="state"></pre>
+      </section>
+      <section class="card">
+        <h2>Console (logging middleware)</h2>
+        <pre class="log" id="log"></pre>
+      </section>
+    </div>
+  </div>
+
+  <footer>Part of the <a href="../00-overview.md">Redux on iOS</a> series. The logic here mirrors <code>sample/ReduxKit</code>: same actions, reducer rules, and middleware order.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Model (mirrors ShopListCore) ----------
+  var nextId = 1;
+  function item(name, bought) { return { id: nextId++, name: name, isBought: !!bought }; }
+  var server;          // FakeShopListService's stored list
+  var state;           // Store.state
+  var shown;           // what each screen last rendered
+  var queue = [];      // pending steps
+  var pendingResponse = false;
+  var currentAction = null;
+  var before = null;   // persistence snapshot
+  var prevState = null;
+  var timer = null;
+
+  function initial() {
+    return { list: { items: [], isLoading: false, errorMessage: null }, filter: "all" };
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  var FILTER_LABEL = { all: "All", toBuy: "To buy", bought: "Bought" };
+
+  function visibleItems(s) {
+    if (s.filter === "toBuy") return s.list.items.filter(function (i) { return !i.isBought; });
+    if (s.filter === "bought") return s.list.items.filter(function (i) { return i.isBought; });
+    return s.list.items;
+  }
+  function remaining(s) { return s.list.items.filter(function (i) { return !i.isBought; }).length; }
+
+  // listReducer + filterReducer
+  function reduce(s, a) {
+    s = clone(s);
+    switch (a.type) {
+      case "addItem": s.list.items.push({ id: a.id, name: a.name, isBought: false }); break;
+      case "toggleItem": s.list.items.forEach(function (i) { if (i.id === a.id) i.isBought = !i.isBought; }); break;
+      case "clearBought": s.list.items = s.list.items.filter(function (i) { return !i.isBought; }); break;
+      case "loadItems": s.list.isLoading = true; s.list.errorMessage = null; break;
+      case "loadSucceeded": s.list.isLoading = false; s.list.items = clone(a.items); break;
+      case "setFilter": s.filter = a.filter; break;
+    }
+    return s;
+  }
+
+  var REDUCER_NOTE = {
+    addItem: "listReducer: append ShopItem(id, name)",
+    toggleItem: "listReducer: find by id, flip isBought",
+    clearBought: "listReducer: remove bought items",
+    loadItems: "listReducer: isLoading = true, errorMessage = nil",
+    loadSucceeded: "listReducer: items = response, isLoading = false",
+    setFilter: "filterReducer: filter = new value (listReducer ignores it)"
+  };
+  var REDUCER_CODE = {
+    addItem: "case let .addItem(id, name):\n    state.items.append(ShopItem(id: id, name: trimmed))",
+    toggleItem: "case let .toggleItem(id):\n    state.items[index].isBought.toggle()",
+    clearBought: "case .clearBought:\n    state.items.removeAll { $0.isBought }",
+    loadItems: "case .loadItems:\n    state.isLoading = true\n    state.errorMessage = nil",
+    loadSucceeded: "case let .loadSucceeded(items):\n    state.isLoading = false\n    state.items = items",
+    setFilter: "// filterReducer\nif case let .setFilter(filter) = action { return filter }"
+  };
+
+  function fmt(a) {
+    switch (a.type) {
+      case "addItem": return 'addItem(id: ' + a.id + ', name: "' + a.name + '")';
+      case "toggleItem": return "toggleItem(id: " + a.id + ")";
+      case "setFilter": return "setFilter(." + a.filter + ")";
+      case "loadSucceeded": return "loadSucceeded([" + a.items.map(function (i) { return i.name; }).join(", ") + "])";
+      default: return a.type;
+    }
+  }
+  function summaryLine(s) {
+    return "  = " + s.list.items.length + " items, " + remaining(s) + " to buy, filter: " + FILTER_LABEL[s.filter];
+  }
+
+  // ---------- Steps ----------
+  function stepsFor(a, origin) {
+    var steps = [];
+    if (origin === "task") {
+      steps.push({ lane: "task", note: "fetchItems() returned → dispatch(." + fmt(a) + ")",
+        text: "The <code>Task</code> started by apiMiddleware finished. It doesn't touch state; it <b>dispatches a new action</b>, which enters at the top of the chain like any other.",
+        code: "let items = try await service.fetchItems()\ndispatch(.loadSucceeded(items))" });
+    } else {
+      steps.push({ lane: "view", note: "store.dispatch(." + fmt(a) + ")",
+        text: "A user gesture becomes data. The handler only dispatches; it does not touch the table or any label.",
+        code: "store.dispatch(." + fmt(a) + ")" });
+    }
+    steps.push({ lane: "logging", note: '→ ' + fmt(a),
+      text: "Outermost middleware: logs the action, then calls <code>next</code>. It will log again after everything inside has finished.",
+      code: 'log("→ \\(action)")\nnext(action)',
+      run: function () { addLog("→ " + fmt(a), true); } });
+    steps.push({ lane: "api", note: a.type === "loadItems" ? "next(action) first, Task after" : "not .loadItems → just next(action)",
+      text: a.type === "loadItems" ? "apiMiddleware calls <code>next</code> <b>first</b> so the reducer can set <code>isLoading</code> before the request starts." : "apiMiddleware only cares about <code>.loadItems</code>; it passes everything else on.",
+      code: "next(action)\nguard case .loadItems = action else { return }" });
+    steps.push({ lane: "persistence", note: "before = " + "items snapshot; next(action)",
+      text: "persistenceMiddleware remembers the items <b>before</b> the reducer runs, so it can tell afterwards whether they changed.",
+      code: "let before = getState().list.items\nnext(action)",
+      run: function () { before = JSON.stringify(state.list.items); } });
+    steps.push({ lane: "reducer", note: REDUCER_NOTE[a.type],
+      text: "The reducer computes the next state from (state, action). Pure: no I/O, no clock, no UUID. Same input, same output.",
+      code: REDUCER_CODE[a.type],
+      run: function () { prevState = clone(state); state = reduce(state, a); } });
+    steps.push({ lane: "state", note: function () { return changedPaths(prevState, state).join(", ") || "no change"; },
+      text: "<code>objectWillChange.send()</code>, then the single assignment <code>state = reducer(state, action)</code>. This is the only line in the app that writes state. Changed fields are highlighted.",
+      code: "objectWillChange.send()   // SwiftUI\nstate = reducer(state, action)",
+      run: function () { renderState(true); } });
+    steps.push({ lane: "uikit", note: function () { return JSON.stringify(visibleItems(state)) === JSON.stringify(visibleItems(shown.list)) ? "render(state): rows unchanged, skip reload" : "render(state): visibleItems changed → reloadData()"; },
+      text: "The store calls each subscriber closure with the new state. <code>ShopListViewController.render</code> sets every widget from state.",
+      code: "subscription = store.subscribe { [weak self] state in\n    self?.render(state)\n}",
+      run: function () { shown.list = clone(state); renderList(true); } });
+    steps.push({ lane: "swiftui", note: "body re-evaluated from store.state",
+      text: "SwiftUI got <code>objectWillChange</code>, so <code>SummaryView.body</code> runs again on the next frame. Same state, different UI framework.",
+      code: "@EnvironmentObject var store: Store<AppState, AppAction>\nText(\"\\(store.state.remainingCount) of …\")",
+      run: function () { shown.summary = clone(state); renderSummary(true); } });
+    steps.push({ lane: "persistence", note: function () {
+        if (a.type === "loadSucceeded") return "loadSucceeded → skip (don't write back what we read)";
+        return JSON.stringify(state.list.items) === before ? "items unchanged → no save" : "items changed → Task { save(items) }";
+      },
+      text: "Back in persistenceMiddleware, after <code>next</code> returned. It compares items before and after. It doesn't care which action ran.",
+      code: "let after = getState().list.items\nif case .loadSucceeded = action { return }\nguard after != before else { return }\nTask { try? await service.save(after) }",
+      run: function () {
+        if (a.type !== "loadSucceeded" && JSON.stringify(state.list.items) !== before) server = clone(state.list.items);
+      } });
+    if (a.type === "loadItems") {
+      steps.push({ lane: "api", note: "Task { await service.fetchItems() } started",
+        text: "Now apiMiddleware starts the request in a <code>Task</code>. It is <b>not awaited</b>: dispatch will return and the app stays interactive. Try dispatching other actions before you deliver the response.",
+        code: "Task { @MainActor in\n    let items = try await service.fetchItems()\n    dispatch(.loadSucceeded(items))\n}",
+        run: function () { pendingResponse = clone(server); updatePending(); } });
+    }
+    steps.push({ lane: "logging", note: function () { return summaryLine(state).trim(); },
+      text: "Back in the outermost middleware: it reads the final state and logs it. Then <code>dispatch</code> returns to the caller. Everything so far ran synchronously on the main thread.",
+      code: "let state = getState()\nlog(\"  = \\(state.list.items.count) items, …\")",
+      run: function () { addLog(summaryLine(state), false); } });
+    steps.forEach(function (s, i) { s.action = a; s.idx = i + 1; s.total = steps.length; });
+    return steps;
+  }
+
+  function changedPaths(a, b) {
+    var out = [];
+    if (JSON.stringify(a.list.items) !== JSON.stringify(b.list.items)) out.push("list.items");
+    if (a.list.isLoading !== b.list.isLoading) out.push("list.isLoading");
+    if (a.list.errorMessage !== b.list.errorMessage) out.push("list.errorMessage");
+    if (a.filter !== b.filter) out.push("filter");
+    return out;
+  }
+
+  // ---------- Dispatch & stepping ----------
+  function enqueue(a, origin) {
+    var steps = stepsFor(a, origin);
+    queue = queue.concat(steps);
+    updateControls();
+  }
+
+  var ACTIONS = {
+    loadItems: function () { return { type: "loadItems" }; },
+    addApples: function () { return { type: "addItem", id: nextId++, name: "Apples" }; },
+    toggleMilk: function () {
+      var m = state.list.items.filter(function (i) { return i.name === "Milk"; })[0];
+      return m ? { type: "toggleItem", id: m.id } : null;
+    },
+    filterToBuy: function () { return { type: "setFilter", filter: "toBuy" }; },
+    filterAll: function () { return { type: "setFilter", filter: "all" }; },
+    clearBought: function () { return { type: "clearBought" }; }
+  };
+
+  function step() {
+    if (!queue.length) {
+      if (pendingResponse && timer) { deliver(); return; }
+      stop(); return;
+    }
+    var s = queue.shift();
+    if (s.run) s.run();
+    if (s.action !== currentAction) { clearLanes(); currentAction = s.action; renderState(false); }
+    var lanes = document.querySelectorAll(".lane");
+    lanes.forEach(function (l) { if (l.classList.contains("active")) { l.classList.remove("active"); l.classList.add("done"); } });
+    var lane = document.querySelector('.lane[data-lane="' + s.lane + '"]');
+    lane.classList.add("active");
+    lane.querySelector(".note").textContent = typeof s.note === "function" ? s.note() : s.note;
+    explain.innerHTML = s.text + "<pre class=\"mono\">" + escapeHtml(s.code) + "</pre>";
+    progress.textContent = "Action ." + fmt(s.action) + " · step " + s.idx + " of " + s.total +
+      (queue.length > s.total - s.idx ? " · more actions queued" : "");
+    updateControls();
+  }
+
+  function clearLanes() {
+    document.querySelectorAll(".lane").forEach(function (l) {
+      l.classList.remove("active", "done");
+      l.querySelector(".note").textContent = "";
+    });
+  }
+
+  function deliver() {
+    if (!pendingResponse) return;
+    var items = pendingResponse;      // what the server had when the request arrived
+    pendingResponse = false;
+    updatePending();
+    enqueue({ type: "loadSucceeded", items: items }, "task");
+    if (!timer) step();
+  }
+
+  function play() {
+    if (timer) { stop(); return; }
+    if (!queue.length && !pendingResponse) return;
+    playBtn.textContent = "Pause";
+    timer = setInterval(step, 1100);
+    step();
+  }
+  function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    playBtn.textContent = "Auto-play";
+    updateControls();
+  }
+
+  function reset() {
+    stop();
+    nextId = 1;
+    server = [item("Milk"), item("Eggs", true), item("Coffee beans")];
+    state = initial();
+    shown = { list: clone(state), summary: clone(state) };
+    queue = []; pendingResponse = false; currentAction = null;
+    clearLanes();
+    logEl.innerHTML = "";
+    explain.innerHTML = "Start with <b>.loadItems</b>, then press <b>Next step</b> (or Auto-play). The store starts empty, just like <code>AppState()</code> in the app.";
+    progress.textContent = "";
+    renderState(false); renderList(false); renderSummary(false); updatePending(); updateControls();
+  }
+
+  // ---------- Rendering ----------
+  var $ = function (id) { return document.getElementById(id); };
+  var explain = $("explain"), progress = $("progress"), logEl = $("log");
+  var nextBtn = $("next"), playBtn = $("play"), deliverBtn = $("deliver");
+
+  function escapeHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function addLog(text, isAction) {
+    var line = document.createElement("div");
+    if (isAction) line.className = "act";
+    line.textContent = text;
+    logEl.appendChild(line);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function renderState(highlight) {
+    var changed = highlight && prevState ? changedPaths(prevState, state) : [];
+    function mark(path, text) { return changed.indexOf(path) >= 0 ? '<span class="chg">' + text + "</span>" : text; }
+    var items = state.list.items.map(function (i) {
+      return "      { id: " + i.id + ', name: "' + escapeHtml(i.name) + '", isBought: ' + i.isBought + " }";
+    }).join(",\n");
+    var html = "AppState(\n" +
+      "  list: ListState(\n" +
+      "    items: " + mark("list.items", "[" + (items ? "\n" + items + "\n    " : "") + "]") + ",\n" +
+      "    isLoading: " + mark("list.isLoading", String(state.list.isLoading)) + ",\n" +
+      "    errorMessage: " + mark("list.errorMessage", state.list.errorMessage === null ? "nil" : '"' + state.list.errorMessage + '"') + "\n" +
+      "  ),\n" +
+      "  filter: " + mark("filter", "." + state.filter) + "\n)";
+    $("state").innerHTML = html;
+    $("stateNote").textContent = highlight && changed.length ? "· changed: " + changed.join(", ") : "";
+  }
+
+  function flash(id) {
+    var el = $(id);
+    el.classList.add("flash");
+    setTimeout(function () { el.classList.remove("flash"); }, 600);
+  }
+
+  function renderList(doFlash) {
+    var s = shown.list;
+    var seg = ["all", "toBuy", "bought"].map(function (f) {
+      return '<span class="' + (s.filter === f ? "on" : "") + '">' + FILTER_LABEL[f] + "</span>";
+    }).join("");
+    var rows = visibleItems(s).map(function (i) {
+      return '<div class="row' + (i.isBought ? " bought" : "") + '"><span>' + escapeHtml(i.name) + "</span>" +
+        (i.isBought ? '<span class="check">✓</span>' : "") + "</div>";
+    }).join("");
+    var body = (s.list.isLoading ? '<div class="spinner">⟳ loading…</div>' : "") +
+      (rows || (s.list.isLoading ? "" : '<div class="empty">Nothing here</div>'));
+    $("screenList").innerHTML = '<div class="tag">List tab · UIKit</div><h3>ShopList</h3><div class="seg">' + seg + "</div>" + body +
+      staleNote("list");
+    if (doFlash) flash("phoneList");
+  }
+
+  function renderSummary(doFlash) {
+    var s = shown.summary;
+    var total = s.list.items.length, left = remaining(s);
+    var pct = total ? Math.round((total - left) / total * 100) : 0;
+    var bought = s.list.items.filter(function (i) { return i.isBought; }).map(function (i) {
+      return '<div class="row"><span>' + escapeHtml(i.name) + "</span></div>";
+    }).join("") || '<div class="row bought"><span>none</span></div>';
+    $("screenSummary").innerHTML = '<div class="tag">Summary tab · SwiftUI</div><h3>Summary</h3>' +
+      "<div>" + left + " of " + total + " left to buy</div>" +
+      '<div class="meter"><div style="width:' + pct + '%"></div></div>' +
+      '<div class="tag">Bought</div>' + bought +
+      '<div class="btnline' + (left === total ? " off" : "") + '">Clear bought items</div>' +
+      '<div class="btnline blue' + (s.list.isLoading ? " off" : "") + '">Reload from server</div>' +
+      staleNote("summary");
+    if (doFlash) flash("phoneSummary");
+  }
+
+  function staleNote(which) {
+    return JSON.stringify(shown[which]) !== JSON.stringify(state)
+      ? '<div class="stale">State changed; this screen updates when the store notifies it.</div>' : "";
+  }
+
+  function updatePending() {
+    deliverBtn.hidden = !pendingResponse;
+    $("pendingNote").textContent = pendingResponse ? "A fetchItems() Task is in flight: the response (" + pendingResponse.length + " items) is on its way. Dispatching an edit now shows the race from Part 6." : "";
+  }
+
+  function updateControls() {
+    nextBtn.disabled = !queue.length;
+    playBtn.disabled = !queue.length && !pendingResponse && !timer;
+    var milk = state && state.list.items.some(function (i) { return i.name === "Milk"; });
+    document.querySelector('[data-act="toggleMilk"]').disabled = !milk;
+    if (state) { renderListStaleOnly(); }
+  }
+  function renderListStaleOnly() {
+    // keep the "stale" hint accurate without re-rendering content
+    ["list", "summary"].forEach(function (w) {
+      var el = $(w === "list" ? "screenList" : "screenSummary");
+      var note = el.querySelector(".stale");
+      var isStale = JSON.stringify(shown[w]) !== JSON.stringify(state);
+      if (isStale && !note) el.insertAdjacentHTML("beforeend", staleNote(w));
+      if (!isStale && note) note.remove();
+    });
+  }
+
+  // ---------- Wiring ----------
+  document.querySelectorAll("[data-act]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var a = ACTIONS[b.getAttribute("data-act")]();
+      if (!a) return;
+      enqueue(a, "view");
+      if (!timer) step();
+    });
+  });
+  nextBtn.addEventListener("click", step);
+  playBtn.addEventListener("click", play);
+  $("reset").addEventListener("click", reset);
+  deliverBtn.addEventListener("click", deliver);
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "ArrowRight" || e.key === " ") && e.target === document.body) { e.preventDefault(); step(); }
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>

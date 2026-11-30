@@ -1,0 +1,38 @@
+# XcodeGen spec: generates ShopList.xcodeproj
+#   brew install xcodegen
+#   cd sample && xcodegen generate && open ShopList.xcodeproj
+name: ShopList
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  ReduxKit:
+    path: ReduxKit
+targets:
+  ShopList:
+    type: application
+    platform: iOS
+    sources:
+      - path: ShopList
+    dependencies:
+      - package: ReduxKit
+        product: ReduxKit
+      - package: ReduxKit
+        product: ShopListCore
+    info:
+      path: ShopList/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.shoplist
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
