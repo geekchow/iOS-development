@@ -81,7 +81,7 @@ LaunchLab 在 `main.swift` 里手写了这一段，方便你看清楚。（老�
 5. **永不返回。** 进程在被系统杀掉时结束。
 
 ## 与其他部分的交互
-- **→ UIApplication/AppDelegate（[5.2，英文](../../05-deep-dives/02-uiapplication-and-appdelegate.md)）：**第一批回调就是在这个刚启动的 run loop 上分发的。
+- **→ UIApplication/AppDelegate（[5.2](02-uiapplication-and-appdelegate.md)）：**第一批回调就是在这个刚启动的 run loop 上分发的。
 - **← 代码签名：**内核在运行任何代码之前都会校验你的签名（见代码签名系列的 [05.7 · 设备端校验](../../../apple-code-signing-guide/zh/05-deep-dives/07-on-device-verification.md)）。
 
 ## ⚓ 回到示例
@@ -102,4 +102,4 @@ LaunchLab 在 `main.swift` 里手写了这一段，方便你看清楚。（老�
 | 两个 `@main`（或 `@main` 加 `main.swift`） | 编译错误：*'main' attribute cannot be used in a module that contains top-level code* |
 
 ---
-← [04 · 贯穿示例：LaunchLab](../04-running-example.md) · 下一篇 → [5.2 · UIApplication 与 AppDelegate（英文）](../../05-deep-dives/02-uiapplication-and-appdelegate.md) · [概念地图](../03-concept-map.md)
+← [04 · 贯穿示例：LaunchLab](../04-running-example.md) · 下一篇 → [05.2 · UIApplication 与 AppDelegate](02-uiapplication-and-appdelegate.md) · [概念地图](../03-concept-map.md)

@@ -153,6 +153,38 @@
       "title": "05.1 · 进程启动与 main",
       "column": "iOS 应用启动入门",
       "published": "2026-11-27"
+    },
+    "ios-app-startup/05-deep-dives/02-uiapplication-and-appdelegate.md": {
+      "src": "ios-app-startup/zh/05-deep-dives/02-uiapplication-and-appdelegate.md",
+      "articleId": "171549849",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171549849",
+      "title": "05.2 · UIApplication 与 AppDelegate",
+      "column": "iOS 应用启动入门",
+      "published": "2026-11-28"
+    },
+    "ios-app-startup/05-deep-dives/03-scenes-and-scenedelegate.md": {
+      "src": "ios-app-startup/zh/05-deep-dives/03-scenes-and-scenedelegate.md",
+      "articleId": "171549974",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171549974",
+      "title": "05.3 · UIScene 与 SceneDelegate",
+      "column": "iOS 应用启动入门",
+      "published": "2026-11-28"
+    },
+    "ios-app-startup/05-deep-dives/04-window-and-root-view-controller.md": {
+      "src": "ios-app-startup/zh/05-deep-dives/04-window-and-root-view-controller.md",
+      "articleId": "171593599",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171593599",
+      "title": "05.4 · UIWindow 与根视图控制器",
+      "column": "iOS 应用启动入门",
+      "published": "2026-11-29"
+    },
+    "ios-app-startup/05-deep-dives/05-view-controller-lifecycle.md": {
+      "src": "ios-app-startup/zh/05-deep-dives/05-view-controller-lifecycle.md",
+      "articleId": "171593911",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171593911",
+      "title": "05.5 · 视图控制器的生命周期",
+      "column": "iOS 应用启动入门",
+      "published": "2026-11-29"
     }
   }
 }
