@@ -185,6 +185,70 @@
       "title": "05.5 · 视图控制器的生命周期",
       "column": "iOS 应用启动入门",
       "published": "2026-11-29"
+    },
+    "ios-app-startup/05-deep-dives/06-onboarding-button-closure.md": {
+      "src": "ios-app-startup/zh/05-deep-dives/06-onboarding-button-closure.md",
+      "articleId": "171645053",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171645053",
+      "title": "05.6 · 闭包实战：「Get started」按钮",
+      "column": "iOS 应用启动入门",
+      "published": "2026-11-30"
+    },
+    "ios-app-startup/05-deep-dives/06a-trailing-and-escaping-closures.md": {
+      "src": "ios-app-startup/zh/05-deep-dives/06a-trailing-and-escaping-closures.md",
+      "articleId": "171645250",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171645250",
+      "title": "05.6a · 侧栏：尾随闭包与逃逸闭包",
+      "column": "iOS 应用启动入门",
+      "published": "2026-11-30"
+    },
+    "ios-app-startup/06-walkthrough.md": {
+      "src": "ios-app-startup/zh/06-walkthrough.md",
+      "articleId": "171700904",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171700904",
+      "title": "06 · 完整演练：一次 LaunchLab 启动的全过程",
+      "column": "iOS 应用启动入门",
+      "published": "2026-12-01"
+    },
+    "ios-app-startup/07-next-steps.md": {
+      "src": "ios-app-startup/zh/07-next-steps.md",
+      "articleId": "171701123",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171701123",
+      "title": "07 · 常见陷阱、SwiftUI 与下一步",
+      "column": "iOS 应用启动入门",
+      "published": "2026-12-01"
+    },
+    "ios-redux-architecture/00-overview.md": {
+      "src": "ios-redux-architecture/zh/00-overview.md",
+      "articleId": "171755363",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171755363",
+      "title": "00 · iOS Redux 架构实战：系列导读",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-02"
+    },
+    "ios-redux-architecture/01-why.md": {
+      "src": "ios-redux-architecture/zh/01-why.md",
+      "articleId": "171755655",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171755655",
+      "title": "01 · 为什么要在 iOS 上用 Redux",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-02"
+    },
+    "ios-redux-architecture/02-what.md": {
+      "src": "ios-redux-architecture/zh/02-what.md",
+      "articleId": "171798968",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171798968",
+      "title": "02 · Redux 是什么，又不是什么",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-03"
+    },
+    "ios-redux-architecture/03-concept-map.md": {
+      "src": "ios-redux-architecture/zh/03-concept-map.md",
+      "articleId": "171799176",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171799176",
+      "title": "03 · Redux 概念地图",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-03"
     }
   }
 }

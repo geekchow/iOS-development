@@ -117,7 +117,7 @@ NotificationCenter.default.addObserver(
 | 忘了调用 `super.viewWillAppear(animated)` 等 | 在容器和出现回调转发中引发隐蔽的 bug |
 | 在 `init` 里访问 `view` | 视图提前加载，此时依赖还没设置好 |
 | 在 `viewDidLayoutSubviews` 里做重活 | 滚动和旋转卡顿，因为它会被反复调用 |
-| 循环引用（闭包强引用了 `self`） | `deinit` 永远不会执行，页面泄漏（完整示例见 [5.6，英文](../../05-deep-dives/06-onboarding-button-closure.md)） |
+| 循环引用（闭包强引用了 `self`） | `deinit` 永远不会执行，页面泄漏（完整示例见 [05.6](06-onboarding-button-closure.md)） |
 
 ---
-← [05.4 · UIWindow 与根视图控制器](04-window-and-root-view-controller.md) · 下一篇 → [5.6 · 闭包实战（英文）](../../05-deep-dives/06-onboarding-button-closure.md) · [概念地图](../03-concept-map.md)
+← [05.4 · UIWindow 与根视图控制器](04-window-and-root-view-controller.md) · 下一篇 → [05.6 · 闭包实战：「Get started」按钮](06-onboarding-button-closure.md) · [概念地图](../03-concept-map.md)
