@@ -103,4 +103,4 @@ flowchart TB
 领域逻辑**没有导入 UIKit 或 SwiftUI**，所以全部都能在 Mac 上用 `swift test` 构建和测试。只有渲染部分放在应用 target 里。
 
 ---
-← [02 · Redux 是什么，又不是什么](02-what.md) · 下一篇 → [04 · 贯穿示例：ShopList（英文）](../04-running-example.md)
+← [02 · Redux 是什么，又不是什么](02-what.md) · 下一篇 → [04 · 贯穿示例：ShopList 购物清单](04-running-example.md)

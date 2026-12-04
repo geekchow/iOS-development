@@ -249,6 +249,22 @@
       "title": "03 · Redux 概念地图",
       "column": "iOS Redux 架构实战",
       "published": "2026-12-03"
+    },
+    "ios-redux-architecture/04-running-example.md": {
+      "src": "ios-redux-architecture/zh/04-running-example.md",
+      "articleId": "171861787",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171861787",
+      "title": "04 · 贯穿示例：ShopList 购物清单",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-04"
+    },
+    "ios-redux-architecture/05-deep-dives/01-state.md": {
+      "src": "ios-redux-architecture/zh/05-deep-dives/01-state.md",
+      "articleId": "171861971",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171861971",
+      "title": "05.1 · State：整个应用只有一个值",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-04"
     }
   }
 }

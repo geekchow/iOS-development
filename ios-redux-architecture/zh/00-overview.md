@@ -30,8 +30,8 @@ Redux 由 Dan Abramov 和 Andrew Clark 于 2015 年创建，最初是一个 Java
 | 1 | [为什么要在 iOS 上用 Redux](01-why.md) | 一个典型 iOS 应用的状态会出什么问题？ |
 | 2 | [Redux 是什么，又不是什么](02-what.md) | 规则有哪些？它和 MVC、MVVM 有什么不同？ |
 | 3 | [概念地图](03-concept-map.md) | State、Action、Reducer、Store、Middleware、Subscriber、Selector：谁负责什么？ |
-| 4 | [贯穿示例：ShopList（英文）](../04-running-example.md) | 一次真实的使用过程是什么样的？ |
-| 5.1 | [State：整个应用只有一个值（英文）](../05-deep-dives/01-state.md) | 如何把应用状态建模成一个 Swift 值？ |
+| 4 | [贯穿示例：ShopList](04-running-example.md) | 一次真实的使用过程是什么样的？ |
+| 5.1 | [State：整个应用只有一个值](05-deep-dives/01-state.md) | 如何把应用状态建模成一个 Swift 值？ |
 | 5.2 | [Action：所有可能发生的事（英文）](../05-deep-dives/02-actions.md) | 为什么用 `enum`？ID 和时间戳从哪里来？ |
 | 5.3 | [Reducer：纯函数的状态转换（英文）](../05-deep-dives/03-reducers.md) | 如何编写、拆分和组合 reducer？ |
 | 5.4 | [Store：从零开始构建（英文）](../05-deep-dives/04-store.md) | `dispatch` 到底做了什么？订阅是怎么工作的？ |
