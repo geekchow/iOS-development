@@ -36,6 +36,7 @@ This series takes that outline and goes deeper. It builds the library line by li
 | 5.5 | [Middleware: side effects and async](05-deep-dives/05-middleware.md) | Where do network calls, logging, and saving go? |
 | 5.6 | [Connecting UIKit](05-deep-dives/06-connecting-uikit.md) | How does a view controller subscribe, render, and dispatch? |
 | 5.7 | [Connecting SwiftUI](05-deep-dives/07-connecting-swiftui.md) | How does the same store drive SwiftUI views? |
+| 5.7a | [Sidebar: UIKit vs. SwiftUI](05-deep-dives/07a-uikit-vs-swiftui.md) | How do the two UI frameworks differ, and when do I use which? |
 | 5.8 | [Testing a Redux app](05-deep-dives/08-testing.md) | How do I test reducers, middleware, and the store? |
 | 6 | [Full walkthrough](06-walkthrough.md) | One tap, traced through every layer at full depth |
 | 7 | [Pitfalls, trade-offs & next steps](07-next-steps.md) | Common mistakes, performance, ReSwift and TCA, and when not to use Redux |
