@@ -32,8 +32,10 @@ This series takes that outline and goes deeper. It builds the library line by li
 | 5.1 | [State: one value for the whole app](05-deep-dives/01-state.md) | How do I model app state as a Swift value? |
 | 5.2 | [Actions: everything that can happen](05-deep-dives/02-actions.md) | Why an `enum`, and where do IDs and timestamps come from? |
 | 5.3 | [Reducers: pure state transitions](05-deep-dives/03-reducers.md) | How do I write, split, and combine reducers? |
+| 5.3a | [Sidebar: `filterReducer` explained](05-deep-dives/03a-filter-reducer-explained.md) | What does each line of a slice reducer do, and where does `filter` come from? |
 | 5.4 | [The Store: building it from scratch](05-deep-dives/04-store.md) | What exactly does `dispatch` do, and how do subscriptions work? |
 | 5.5 | [Middleware: side effects and async](05-deep-dives/05-middleware.md) | Where do network calls, logging, and saving go? |
+| 5.5a | [Sidebar: Swift middleware through a TypeScript lens](05-deep-dives/05a-middleware-typescript-analogy.md) | If I know Redux in TypeScript, how does the Swift middleware map onto it? |
 | 5.6 | [Connecting UIKit](05-deep-dives/06-connecting-uikit.md) | How does a view controller subscribe, render, and dispatch? |
 | 5.7 | [Connecting SwiftUI](05-deep-dives/07-connecting-swiftui.md) | How does the same store drive SwiftUI views? |
 | 5.7a | [Sidebar: UIKit vs. SwiftUI](05-deep-dives/07a-uikit-vs-swiftui.md) | How do the two UI frameworks differ, and when do I use which? |

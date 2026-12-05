@@ -85,6 +85,8 @@ public func appReducer(_ state: AppState, _ action: AppAction) -> AppState {
 }
 ```
 
+> **Line by line:** [5.3a — Sidebar: `filterReducer` explained](03a-filter-reducer-explained.md) covers the signature, the `if case let` syntax, and where the `filter` value comes from.
+
 Every action is offered to every slice reducer; each one reacts to the actions it cares about and returns its slice unchanged for the rest.
 
 *How does one action flow through the split reducers?*

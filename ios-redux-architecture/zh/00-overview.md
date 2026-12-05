@@ -36,6 +36,7 @@ Redux 由 Dan Abramov 和 Andrew Clark 于 2015 年创建，最初是一个 Java
 | 5.3 | [Reducer：纯函数的状态转换（英文）](../05-deep-dives/03-reducers.md) | 如何编写、拆分和组合 reducer？ |
 | 5.4 | [Store：从零开始构建（英文）](../05-deep-dives/04-store.md) | `dispatch` 到底做了什么？订阅是怎么工作的？ |
 | 5.5 | [Middleware：副作用与异步（英文）](../05-deep-dives/05-middleware.md) | 网络请求、日志和保存该放在哪里？ |
+| 5.5a | [番外：用 TypeScript 类比理解 Swift 的 Middleware](05-deep-dives/05a-middleware-typescript-analogy.md) | 熟悉 Redux/TS 的人如何一眼看懂 Swift 版 middleware？ |
 | 5.6 | [接入 UIKit（英文）](../05-deep-dives/06-connecting-uikit.md) | 视图控制器如何订阅、渲染和派发？ |
 | 5.7 | [接入 SwiftUI（英文）](../05-deep-dives/07-connecting-swiftui.md) | 同一个 store 如何驱动 SwiftUI 视图？ |
 | 5.8 | [测试 Redux 应用（英文）](../05-deep-dives/08-testing.md) | 如何测试 reducer、middleware 和 store？ |
