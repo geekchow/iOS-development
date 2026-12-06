@@ -32,10 +32,10 @@ Redux 由 Dan Abramov 和 Andrew Clark 于 2015 年创建，最初是一个 Java
 | 3 | [概念地图](03-concept-map.md) | State、Action、Reducer、Store、Middleware、Subscriber、Selector：谁负责什么？ |
 | 4 | [贯穿示例：ShopList](04-running-example.md) | 一次真实的使用过程是什么样的？ |
 | 5.1 | [State：整个应用只有一个值](05-deep-dives/01-state.md) | 如何把应用状态建模成一个 Swift 值？ |
-| 5.2 | [Action：所有可能发生的事（英文）](../05-deep-dives/02-actions.md) | 为什么用 `enum`？ID 和时间戳从哪里来？ |
-| 5.3 | [Reducer：纯函数的状态转换（英文）](../05-deep-dives/03-reducers.md) | 如何编写、拆分和组合 reducer？ |
-| 5.4 | [Store：从零开始构建（英文）](../05-deep-dives/04-store.md) | `dispatch` 到底做了什么？订阅是怎么工作的？ |
-| 5.5 | [Middleware：副作用与异步（英文）](../05-deep-dives/05-middleware.md) | 网络请求、日志和保存该放在哪里？ |
+| 5.2 | [Action：所有可能发生的事](05-deep-dives/02-actions.md) | 为什么用 `enum`？ID 和时间戳从哪里来？ |
+| 5.3 | [Reducer：纯函数的状态转换](05-deep-dives/03-reducers.md) | 如何编写、拆分和组合 reducer？ |
+| 5.4 | [Store：从零开始构建](05-deep-dives/04-store.md) | `dispatch` 到底做了什么？订阅是怎么工作的？ |
+| 5.5 | [Middleware：副作用与异步](05-deep-dives/05-middleware.md) | 网络请求、日志和保存该放在哪里？ |
 | 5.5a | [番外：用 TypeScript 类比理解 Swift 的 Middleware](05-deep-dives/05a-middleware-typescript-analogy.md) | 熟悉 Redux/TS 的人如何一眼看懂 Swift 版 middleware？ |
 | 5.6 | [接入 UIKit（英文）](../05-deep-dives/06-connecting-uikit.md) | 视图控制器如何订阅、渲染和派发？ |
 | 5.7 | [接入 SwiftUI（英文）](../05-deep-dives/07-connecting-swiftui.md) | 同一个 store 如何驱动 SwiftUI 视图？ |
