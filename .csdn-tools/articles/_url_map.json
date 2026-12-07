@@ -265,6 +265,38 @@
       "title": "05.1 · State：整个应用只有一个值",
       "column": "iOS Redux 架构实战",
       "published": "2026-12-04"
+    },
+    "ios-redux-architecture/05-deep-dives/02-actions.md": {
+      "src": "ios-redux-architecture/zh/05-deep-dives/02-actions.md",
+      "articleId": "171893000",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171893000",
+      "title": "05.2 · Action：所有可能发生的事",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-05"
+    },
+    "ios-redux-architecture/05-deep-dives/03-reducers.md": {
+      "src": "ios-redux-architecture/zh/05-deep-dives/03-reducers.md",
+      "articleId": "171893244",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171893244",
+      "title": "05.3 · Reducer：纯函数的状态转换",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-05"
+    },
+    "ios-redux-architecture/05-deep-dives/04-store.md": {
+      "src": "ios-redux-architecture/zh/05-deep-dives/04-store.md",
+      "articleId": "171937533",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171937533",
+      "title": "05.4 · Store：从零开始构建",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-06"
+    },
+    "ios-redux-architecture/05-deep-dives/05-middleware.md": {
+      "src": "ios-redux-architecture/zh/05-deep-dives/05-middleware.md",
+      "articleId": "171937631",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171937631",
+      "title": "05.5 · Middleware：副作用与异步",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-06"
     }
   }
 }

@@ -69,7 +69,7 @@ Swift 的数组是惰性复制的（写时复制，copy-on-write），所以每�
 有了 `Equatable`，订阅者在自己关心的部分没变时就可以跳过工作（[5.6，英文](../../05-deep-dives/06-connecting-uikit.md)里的 `guard state.visibleItems != items`），测试也能写成一行：`XCTAssertEqual(state, expected)`。
 
 ### 拆成切片
-`AppState` 有一个 `list` 切片和一个 `filter` 切片，每个切片有自己的 reducer（[5.3，英文](../../05-deep-dives/03-reducers.md)）。应用更大时，你会再加上 `auth`、`settings`、`cart` 等切片，每个都由一个 reducer 负责。
+`AppState` 有一个 `list` 切片和一个 `filter` 切片，每个切片有自己的 reducer（[5.3](03-reducers.md)）。应用更大时，你会再加上 `auth`、`settings`、`cart` 等切片，每个都由一个 reducer 负责。
 
 ### 显式建模状态标志
 `isLoading` 和 `errorMessage` 是状态的一部分，而不是某个视图控制器私下记录的东西。正因如此，第 3 步里两个标签页才能在互不通信的情况下同时显示加载状态。对于更复杂的页面，用枚举表达会更清楚：
@@ -121,4 +121,4 @@ extension AppState {
 | 把 `UIImage` 或闭包放进状态 | 无法 `Equatable`，无法测试，也没法记录或保存 |
 
 ---
-← [04 · 贯穿示例：ShopList 购物清单](../04-running-example.md) · 下一篇 → [5.2 · Action：所有可能发生的事（英文）](../../05-deep-dives/02-actions.md) · [概念地图](../03-concept-map.md)
+← [04 · 贯穿示例：ShopList 购物清单](../04-running-example.md) · 下一篇 → [05.2 · Action：所有可能发生的事](02-actions.md) · [概念地图](../03-concept-map.md)
