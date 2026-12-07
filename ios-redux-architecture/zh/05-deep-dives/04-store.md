@@ -147,15 +147,15 @@ public final class Subscription {
 }
 ```
 
-这和 Combine 的 `AnyCancellable` 是同一种模式。两处 `weak` 引用保证不会泄漏：令牌弱引用 store（⑤ 中的 `[weak self]`），订阅闭包则应当弱引用 VC（`[weak self] state in self?.render(state)`，见 [5.6，英文](../../05-deep-dives/06-connecting-uikit.md)）。
+这和 Combine 的 `AnyCancellable` 是同一种模式。两处 `weak` 引用保证不会泄漏：令牌弱引用 store（⑤ 中的 `[weak self]`），订阅闭包则应当弱引用 VC（`[weak self] state in self?.render(state)`，见 [05.6](06-connecting-uikit.md)）。
 
 ### ⑥ reduce 期间不许 dispatch
 如果 reducer 能派发 action，状态就会在一次变更的半途中再次改变。`precondition` 让这种情况直接崩溃，而不是留下一个谜。（订阅者是在 `isReducing` 复位*之后*才被调用的，所以这道检查拦不住它们。在订阅者里派发会引发嵌套更新，见下面的出错表。）从 **middleware** 里派发则完全没问题，而且是预期用法：等到异步 `Task` 真正执行时，当前这次 reduce 早已结束。
 
 ### ⑦–⑨ 一次写入，两条通知路径
 ⑧ 这一行是整个应用里**唯一**给状态赋值的地方。围绕它：
-- `objectWillChange.send()` 通知 SwiftUI 重新计算所有观察这个 store 的 `body`（[5.7，英文](../../05-deep-dives/07-connecting-swiftui.md)）。
-- 订阅者循环调用每一个 UIKit 的 `render`（[5.6，英文](../../05-deep-dives/06-connecting-uikit.md)）。
+- `objectWillChange.send()` 通知 SwiftUI 重新计算所有观察这个 store 的 `body`（[05.7](07-connecting-swiftui.md)）。
+- 订阅者循环调用每一个 UIKit 的 `render`（[05.6](06-connecting-uikit.md)）。
 
 ## 为什么是 @MainActor？
 状态由 UI（User Interface，用户界面）代码读取，而 UIKit 和 SwiftUI 都必须在主线程上更新。把 store 标记为 `@MainActor` 意味着：
@@ -166,7 +166,7 @@ public final class Subscription {
 代价是：reducer 必须足够快。任何耗时的工作都应该放到 middleware 里，离开 main actor 去做。
 
 ## 为什么是 ObservableObject？
-它只多花一行代码（`objectWillChange.send()`），就能让同一个 store 在 SwiftUI 里配合 `@EnvironmentObject`/`@ObservedObject` 使用。在 iOS 17 及以上版本，也可以改用 `@Observable` 宏（[5.7，英文](../../05-deep-dives/07-connecting-swiftui.md)）。
+它只多花一行代码（`objectWillChange.send()`），就能让同一个 store 在 SwiftUI 里配合 `@EnvironmentObject`/`@ObservedObject` 使用。在 iOS 17 及以上版本，也可以改用 `@Observable` 宏（[05.7](07-connecting-swiftui.md)）。
 
 ## 组合根
 应用在一个函数里组装它的 store，测试也共用这个函数：

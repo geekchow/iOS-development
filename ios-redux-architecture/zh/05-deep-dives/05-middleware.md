@@ -176,4 +176,4 @@ flowchart LR
 | 在 middleware 里修改共享状态 | 重新引入 P2；middleware 只应调用服务和派发 action |
 
 ---
-← [05.4 · Store：从零开始构建](04-store.md) · 下一篇 → [5.6 · 连接 UIKit（英文）](../../05-deep-dives/06-connecting-uikit.md) · [概念地图](../03-concept-map.md)
+← [05.4 · Store：从零开始构建](04-store.md) · 下一篇 → [05.6 · 接入 UIKit](06-connecting-uikit.md) · [概念地图](../03-concept-map.md)

@@ -66,7 +66,7 @@ flowchart TB
 Swift 的数组是惰性复制的（写时复制，copy-on-write），所以每个 action 都「复制」一次 `AppState` 的开销很小，直到真正有东西被修改为止。
 
 ### 让它遵循 Equatable
-有了 `Equatable`，订阅者在自己关心的部分没变时就可以跳过工作（[5.6，英文](../../05-deep-dives/06-connecting-uikit.md)里的 `guard state.visibleItems != items`），测试也能写成一行：`XCTAssertEqual(state, expected)`。
+有了 `Equatable`，订阅者在自己关心的部分没变时就可以跳过工作（[05.6](06-connecting-uikit.md)里的 `guard state.visibleItems != items`），测试也能写成一行：`XCTAssertEqual(state, expected)`。
 
 ### 拆成切片
 `AppState` 有一个 `list` 切片和一个 `filter` 切片，每个切片有自己的 reducer（[5.3](03-reducers.md)）。应用更大时，你会再加上 `auth`、`settings`、`cart` 等切片，每个都由一个 reducer 负责。
