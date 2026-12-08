@@ -113,7 +113,7 @@ sequenceDiagram
 - `next(action)` 写在**最前面**，所以加载指示器会在请求发出之前就出现。
 - `Task` 没有被 await。`dispatch` 立即返回，结果稍后以一个**新的 action** 的形式到达。
 - `Task { @MainActor in … }` 保证后续的 `dispatch` 发生在 main actor 上，这是 store 的要求。
-- service 是一个**协议**（`ShopListService`），所以测试可以注入桩实现（[5.8，英文](../../05-deep-dives/08-testing.md)）。
+- service 是一个**协议**（`ShopListService`），所以测试可以注入桩实现（[05.8](08-testing.md)）。
 
 ### 3. 持久化：响应「变化」，而不是响应 action
 

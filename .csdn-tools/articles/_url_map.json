@@ -297,6 +297,22 @@
       "title": "05.5 · Middleware：副作用与异步",
       "column": "iOS Redux 架构实战",
       "published": "2026-12-06"
+    },
+    "ios-redux-architecture/05-deep-dives/06-connecting-uikit.md": {
+      "src": "ios-redux-architecture/zh/05-deep-dives/06-connecting-uikit.md",
+      "articleId": "171980397",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171980397",
+      "title": "05.6 · 接入 UIKit：视图控制器如何订阅、渲染和派发",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-07"
+    },
+    "ios-redux-architecture/05-deep-dives/07-connecting-swiftui.md": {
+      "src": "ios-redux-architecture/zh/05-deep-dives/07-connecting-swiftui.md",
+      "articleId": "171980649",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/171980649",
+      "title": "05.7 · 接入 SwiftUI：同一个 store 如何驱动 SwiftUI 视图",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-07"
     }
   }
 }

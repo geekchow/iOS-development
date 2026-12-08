@@ -134,4 +134,4 @@ Observation 框架会追踪 **`body` 实际读取了哪些属性**。如果 `Sto
 | 忘了 `.environmentObject(store)` | 运行时崩溃：*No ObservableObject of type Store found* |
 
 ---
-← [05.6 · 接入 UIKit](06-connecting-uikit.md) · 下一篇 → [5.8 · 测试（英文）](../../05-deep-dives/08-testing.md) · [概念地图](../03-concept-map.md)
+← [05.6 · 接入 UIKit](06-connecting-uikit.md) · 下一篇 → [05.8 · 测试](08-testing.md) · [概念地图](../03-concept-map.md)
