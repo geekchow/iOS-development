@@ -313,6 +313,22 @@
       "title": "05.7 · 接入 SwiftUI：同一个 store 如何驱动 SwiftUI 视图",
       "column": "iOS Redux 架构实战",
       "published": "2026-12-07"
+    },
+    "ios-redux-architecture/05-deep-dives/08-testing.md": {
+      "src": "ios-redux-architecture/zh/05-deep-dives/08-testing.md",
+      "articleId": "172046669",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172046669",
+      "title": "05.8 · 测试 Redux 应用：三层测试与不靠 sleep 的异步验证",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-08"
+    },
+    "ios-redux-architecture/06-walkthrough.md": {
+      "src": "ios-redux-architecture/zh/06-walkthrough.md",
+      "articleId": "172046746",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172046746",
+      "title": "06 · 完整演练：一次点击，逐层穿过整个 Redux 应用",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-08"
     }
   }
 }
