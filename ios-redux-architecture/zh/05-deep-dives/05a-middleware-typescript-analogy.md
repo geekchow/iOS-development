@@ -424,4 +424,4 @@ app.use(async (ctx, next) => {
 - 真正的差异在语言层面：`enum` 取代字符串 `type`；值类型和 `==` 取代"不可变约定"和 `===`；`@MainActor` 取代"JS 天然单线程"；`@escaping` 和 `[unowned self]` 是 ARC 下必须面对的内存问题。
 
 ---
-← [05.5 · Middleware：副作用与异步](05-middleware.md) · 下一篇 → [05.6 · 接入 UIKit](06-connecting-uikit.md) · [概念地图](../03-concept-map.md)
+← [05.5 · Middleware：副作用与异步](05-middleware.md) · 下一篇 → [05.5b · 番外：为什么用 Middleware，而不是 Effect？](05a-middleware-vs-effects.md) · [概念地图](../03-concept-map.md)

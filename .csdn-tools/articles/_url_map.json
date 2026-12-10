@@ -337,7 +337,8 @@
       "url": "https://blog.csdn.net/PhilZhou/article/details/172192101",
       "title": "05.5a · 番外：用 TypeScript 类比理解 Swift 的 Middleware",
       "column": "iOS Redux 架构实战",
-      "published": "2026-12-10"
+      "published": "2026-12-10",
+      "updated": "2026-12-10"
     },
     "ios-redux-architecture/05-deep-dives/05a-middleware-vs-effects.md": {
       "src": "ios-redux-architecture/zh/05-deep-dives/05a-middleware-vs-effects.md",
