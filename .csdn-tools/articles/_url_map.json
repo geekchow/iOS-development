@@ -224,7 +224,8 @@
       "url": "https://blog.csdn.net/PhilZhou/article/details/171755363",
       "title": "00 · iOS Redux 架构实战：系列导读",
       "column": "iOS Redux 架构实战",
-      "published": "2026-12-02"
+      "published": "2026-12-02",
+      "updated": "2026-12-10"
     },
     "ios-redux-architecture/01-why.md": {
       "src": "ios-redux-architecture/zh/01-why.md",
@@ -329,6 +330,14 @@
       "title": "06 · 完整演练：一次点击，逐层穿过整个 Redux 应用",
       "column": "iOS Redux 架构实战",
       "published": "2026-12-08"
+    },
+    "ios-redux-architecture/05-deep-dives/05a-middleware-typescript-analogy.md": {
+      "src": "ios-redux-architecture/zh/05-deep-dives/05a-middleware-typescript-analogy.md",
+      "articleId": "172192101",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172192101",
+      "title": "05.5a · 番外：用 TypeScript 类比理解 Swift 的 Middleware",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-10"
     }
   }
 }
