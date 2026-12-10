@@ -1,7 +1,9 @@
-# 5.5a — Sidebar: Why Middleware, Not Effects?
+# 5.5b — Sidebar: Why Middleware, Not Effects?
 
 > **Where you are:** a sidebar to [5.5 Middleware](05-middleware.md).
 > **What you'll know after this file:** the two ways to keep side effects out of a pure reducer (middleware *around* the reducer, or effects *returned from* it), how ShopList looks rewritten with effects, why this series uses middleware, and which one to choose for a real app.
+>
+> 中文版：[05.5b · 番外：为什么用 Middleware，而不是 Effect？](../zh/05-deep-dives/05a-middleware-vs-effects.md)
 
 ## The short answer
 
@@ -231,4 +233,4 @@ My recommendation:
 The two aren't rivals so much as two answers to "where should I put the I/O?", each suited to a different kind of I/O. Middleware suits work that cuts across every action. Effects suit work that belongs to one action.
 
 ---
-← [5.5 — Middleware](05-middleware.md) · Next → [5.6 — Connecting UIKit](06-connecting-uikit.md) · [Concept map](../03-concept-map.md)
+← [5.5a — Sidebar: Swift middleware through a TypeScript lens](05a-middleware-typescript-analogy.md) · Next → [5.6 — Connecting UIKit](06-connecting-uikit.md) · [Concept map](../03-concept-map.md)

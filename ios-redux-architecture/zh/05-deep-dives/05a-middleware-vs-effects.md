@@ -1,6 +1,6 @@
 # 05.5b · 番外：为什么用 Middleware，而不是 Effect？
 
-> 英文原文：[5.5a — Sidebar: Why Middleware, Not Effects?](../../05-deep-dives/05a-middleware-vs-effects.md)
+> 英文原文：[5.5b — Sidebar: Why Middleware, Not Effects?](../../05-deep-dives/05a-middleware-vs-effects.md)
 >
 > **你在哪里：**[05.5 Middleware](05-middleware.md) 的配套番外。
 > **读完本篇你会知道：**让 reducer 保持纯净的两种做法（把副作用放在 reducer **外面**的 middleware 里，或者让 reducer **返回** effect）；用 effect 重写后的 ShopList 是什么样子；本系列为什么选择 middleware；以及在真实项目里该选哪一种。

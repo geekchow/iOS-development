@@ -85,7 +85,7 @@ flowchart TD
 | Topic | Idea |
 |---|---|
 | **ReSwift** | Swap ReduxKit for ReSwift: `Store<AppState>(reducer:state:middleware:)`, actions conform to `Action`, VCs conform to `StoreSubscriber` |
-| **TCA** | Reimplement ShopList as a TCA feature: `@Reducer struct ShopList`, `Effect.run` instead of middleware (see [5.5a](05-deep-dives/05a-middleware-vs-effects.md)), `TestStore` for exhaustive tests |
+| **TCA** | Reimplement ShopList as a TCA feature: `@Reducer struct ShopList`, `Effect.run` instead of middleware (see [5.5b](05-deep-dives/05a-middleware-vs-effects.md)), `TestStore` for exhaustive tests |
 | **Time travel** | Record `(action, state)` pairs in a debug middleware and add a slider to jump between them |
 | **Persistence on launch** | Encode `AppState` (make it `Codable`) on background, decode as `initialState` |
 | **Navigation in state** | Add `var route: Route?` and let the root VC/`NavigationStack` render it |

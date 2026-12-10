@@ -422,4 +422,4 @@ The last row sums up the whole comparison: **the design is the same, but Swift t
 - The real differences are in the languages: `enum` instead of `type` strings, value types and `==` instead of an immutability convention and `===`, `@MainActor` instead of JS's built-in single thread, and `@escaping` / `[unowned self]` as the memory questions ARC makes you answer.
 
 ---
-← [5.5 — Middleware](05-middleware.md) · Next → [5.6 — Connecting UIKit](06-connecting-uikit.md) · [Concept map](../03-concept-map.md)
+← [5.5 — Middleware](05-middleware.md) · Next → [5.5b — Sidebar: Why middleware, not effects?](05a-middleware-vs-effects.md) · [Concept map](../03-concept-map.md)

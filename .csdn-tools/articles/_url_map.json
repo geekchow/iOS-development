@@ -346,7 +346,8 @@
       "url": "https://blog.csdn.net/PhilZhou/article/details/172192175",
       "title": "05.5b · 番外：为什么用 Middleware，而不是 Effect？",
       "column": "iOS Redux 架构实战",
-      "published": "2026-12-10"
+      "published": "2026-12-10",
+      "updated": "2026-12-10"
     }
   }
 }

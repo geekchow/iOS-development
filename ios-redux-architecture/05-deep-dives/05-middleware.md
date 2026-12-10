@@ -141,7 +141,7 @@ flowchart LR
 
 A test checks the order: `A before → B before → reducer → B after → A after` (see `testMiddlewareRunsInOrderAroundTheReducer`).
 
-> **Why not return effects from the reducer instead, as TCA does?** See the sidebar [5.5a — Why middleware, not effects?](05a-middleware-vs-effects.md).
+> **Why not return effects from the reducer instead, as TCA does?** See the sidebar [5.5b — Why middleware, not effects?](05a-middleware-vs-effects.md).
 
 ## Other jobs middleware does well
 | Middleware | What it does |
@@ -169,4 +169,4 @@ A test checks the order: `A before → B before → reducer → B after → A af
 | Mutating shared state inside middleware | Reintroduces P2; middleware should only call services and dispatch |
 
 ---
-← [5.4 — The Store](04-store.md) · Sidebar → [5.5a — Why middleware, not effects?](05a-middleware-vs-effects.md) · Next → [5.6 — Connecting UIKit](06-connecting-uikit.md) · [Concept map](../03-concept-map.md)
+← [5.4 — The Store](04-store.md) · Sidebars → [5.5a — TypeScript lens](05a-middleware-typescript-analogy.md), [5.5b — Why middleware, not effects?](05a-middleware-vs-effects.md) · Next → [5.6 — Connecting UIKit](06-connecting-uikit.md) · [Concept map](../03-concept-map.md)

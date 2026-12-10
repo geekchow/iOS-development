@@ -36,7 +36,7 @@ This series takes that outline and goes deeper. It builds the library line by li
 | 5.4 | [The Store: building it from scratch](05-deep-dives/04-store.md) | What exactly does `dispatch` do, and how do subscriptions work? |
 | 5.5 | [Middleware: side effects and async](05-deep-dives/05-middleware.md) | Where do network calls, logging, and saving go? |
 | 5.5a | [Sidebar: Swift middleware through a TypeScript lens](05-deep-dives/05a-middleware-typescript-analogy.md) | If I know Redux in TypeScript, how does the Swift middleware map onto it? |
-| 5.5a | [Sidebar: Why middleware, not effects?](05-deep-dives/05a-middleware-vs-effects.md) | Why not return effects from the reducer, as Elm and TCA do? |
+| 5.5b | [Sidebar: Why middleware, not effects?](05-deep-dives/05a-middleware-vs-effects.md) | Why not return effects from the reducer, as Elm and TCA do? |
 | 5.6 | [Connecting UIKit](05-deep-dives/06-connecting-uikit.md) | How does a view controller subscribe, render, and dispatch? |
 | 5.7 | [Connecting SwiftUI](05-deep-dives/07-connecting-swiftui.md) | How does the same store drive SwiftUI views? |
 | 5.7a | [Sidebar: UIKit vs. SwiftUI](05-deep-dives/07a-uikit-vs-swiftui.md) | How do the two UI frameworks differ, and when do I use which? |
