@@ -89,7 +89,7 @@ flowchart LR
 | P5 异步竞态 | 异步工作以**派发另一个 action** 收尾，所以结果会经由同一个 reducer 按顺序生效 |
 | P6 派生值失真 | 派生值是 **selector**，从状态中计算得出，从不单独存储 |
 
-代价是更多的结构：每个事件一个 action，每个 action 一个 reducer 分支，外加要搭建一个 store。[第 7 篇（英文）](../07-next-steps.md)会如实地掂量这个代价。
+代价是更多的结构：每个事件一个 action，每个 action 一个 reducer 分支，外加要搭建一个 store。[第 7 篇](07-next-steps.md)会如实地掂量这个代价。
 
 ---
 ← [00 · 系列导读](00-overview.md) · 下一篇 → [02 · Redux 是什么，又不是什么](02-what.md)

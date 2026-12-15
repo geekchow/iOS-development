@@ -137,4 +137,4 @@ sequenceDiagram
 [`demo/redux-flow.html`](../demo/redux-flow.html) 把上面两段序列做成了动画：选一个 action，就能看到它依次点亮每个 middleware、reducer、状态差异，以及两个页面。在浏览器里打开即可（如果在 GitHub 上看，GitHub 只显示 HTML 源码，需要先下载）。
 
 ---
-← [05.8 · 测试](05-deep-dives/08-testing.md) · 下一篇 → [07 · 陷阱与下一步（英文）](../07-next-steps.md)
+← [05.8 · 测试](05-deep-dives/08-testing.md) · 下一篇 → [07 · 陷阱、权衡与下一步](07-next-steps.md)

@@ -160,7 +160,7 @@ let generic: Reducer<AppState, AppAction> = combineReducers(
 | 在 reducer 里做副作用（网络、存盘） | 每次重放或测试都会再执行一遍；不用 mock 就没法测试 |
 | 在 reducer 里派发 action | ReduxKit 里会触发 `precondition` 崩溃：*"Reducers must not dispatch actions."*；否则会出现重入更新，订阅者会看到做了一半的状态 |
 | 两个 reducer 写同一个切片 | 出现依赖执行顺序的 bug；谁最后执行谁说了算 |
-| 在 reducer 里做重活（每个 action 都给 1 万个商品排序） | 主线程卡顿：reducer 运行在 main actor 上（[7.4，英文](../../07-next-steps.md)） |
+| 在 reducer 里做重活（每个 action 都给 1 万个商品排序） | 主线程卡顿：reducer 运行在 main actor 上（[7.4](../07-next-steps.md#74-性能)） |
 
 ---
 ← [05.2 · Action：所有可能发生的事](02-actions.md) · 下一篇 → [05.4 · Store：从零开始构建](04-store.md) · [概念地图](../03-concept-map.md)

@@ -42,7 +42,7 @@ Redux 由 Dan Abramov 和 Andrew Clark 于 2015 年创建，最初是一个 Java
 | 5.7 | [接入 SwiftUI](05-deep-dives/07-connecting-swiftui.md) | 同一个 store 如何驱动 SwiftUI 视图？ |
 | 5.8 | [测试 Redux 应用](05-deep-dives/08-testing.md) | 如何测试 reducer、middleware 和 store？ |
 | 6 | [完整演练](06-walkthrough.md) | 一次点击，以完整深度穿过每一层 |
-| 7 | [陷阱、权衡与下一步（英文）](../07-next-steps.md) | 常见错误、性能、ReSwift 与 TCA，以及什么时候不该用 Redux |
+| 7 | [陷阱、权衡与下一步](07-next-steps.md) | 常见错误、性能、ReSwift 与 TCA，以及什么时候不该用 Redux |
 
 **交互演示：**[`demo/redux-flow.html`](../demo/redux-flow.html) 让你派发 ShopList 的 action，一步步观察每个 action 如何依次经过 middleware、reducer、新状态，以及两个订阅了它的页面。在浏览器里打开即可（如果在 GitHub 上看，GitHub 只显示 HTML 源码，需要先下载）。
 
