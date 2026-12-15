@@ -331,6 +331,14 @@
       "column": "iOS Redux 架构实战",
       "published": "2026-12-08"
     },
+    "ios-redux-architecture/07-next-steps.md": {
+      "src": "ios-redux-architecture/zh/07-next-steps.md",
+      "articleId": "172482406",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172482406",
+      "title": "07 · 陷阱、权衡与下一步：什么时候该用 Redux，什么时候不该",
+      "column": "iOS Redux 架构实战",
+      "published": "2026-12-15"
+    },
     "ios-redux-architecture/05-deep-dives/05a-middleware-typescript-analogy.md": {
       "src": "ios-redux-architecture/zh/05-deep-dives/05a-middleware-typescript-analogy.md",
       "articleId": "172192101",
