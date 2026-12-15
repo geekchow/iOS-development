@@ -70,7 +70,7 @@ flowchart LR
   W --> H
 ```
 
-The same split applies to universal links (`connectionOptions.userActivities` vs `scene(_:continue:)`), shortcut items, and notification responses. **Always route both paths to the same handler.**
+The same split applies to universal links (`connectionOptions.userActivities` vs `scene(_:continue:)`), shortcut items, and notification responses. **Always route both paths to the same handler.** For the kinds of link, how Universal Links are verified, and why commercial apps share `m.*` links, see [5.3a — Deep Linking in Depth](03a-deep-linking-and-m-domains.md).
 
 ## Interactions
 - **← AppDelegate (5.2):** the configuration names this delegate class.
@@ -110,4 +110,4 @@ The same split applies to universal links (`connectionOptions.userActivities` vs
 | Scene manifest missing | App uses the legacy AppDelegate lifecycle. Apple has announced scene adoption will be required for apps built with SDKs after iOS 26 |
 
 ---
-← [5.2 — UIApplication & AppDelegate](02-uiapplication-and-appdelegate.md) · Next → [5.4 — Window & Root VC](04-window-and-root-view-controller.md) · [Concept map](../03-concept-map.md)
+← [5.2 — UIApplication & AppDelegate](02-uiapplication-and-appdelegate.md) · Next → [5.3a — Sidebar: Deep Linking in Depth](03a-deep-linking-and-m-domains.md) · [Concept map](../03-concept-map.md)

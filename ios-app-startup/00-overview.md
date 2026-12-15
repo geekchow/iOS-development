@@ -24,6 +24,7 @@ Each of these comes down to the same thing: **knowing which object owns which pa
 | 5.1 | [Process launch & `main`](05-deep-dives/01-process-launch-and-main.md) | What happens before any of my code? |
 | 5.2 | [UIApplication & AppDelegate](05-deep-dives/02-uiapplication-and-appdelegate.md) | What belongs at the process level? |
 | 5.3 | [UIScene & SceneDelegate](05-deep-dives/03-scenes-and-scenedelegate.md) | What's a scene, and why are foreground/background events there? |
+| 5.3a | [Sidebar: Deep Linking in Depth, and Why Apps Use `m.*` Domains](05-deep-dives/03a-deep-linking-and-m-domains.md) | Custom schemes vs. Universal Links, and why links like `m.example.com` are so common |
 | 5.4 | [UIWindow & the Root View Controller](05-deep-dives/04-window-and-root-view-controller.md) | How does the first screen get chosen, and how do I swap it? |
 | 5.5 | [The View Controller Lifecycle](05-deep-dives/05-view-controller-lifecycle.md) | `viewDidLoad`, `viewWillAppear`, … when exactly? |
 | 5.6 | [Closures in Practice: the "Get started" button](05-deep-dives/06-onboarding-button-closure.md) | Why `[weak self]`, and why read `view.window` at tap time? |

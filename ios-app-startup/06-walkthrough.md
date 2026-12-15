@@ -35,7 +35,7 @@ sequenceDiagram
   W->>VC: Onboarding viewDidAppear
   Sys-->>Sys: First frame. Launch done.
   VC->>W: "Get started" → root = UITabBarController
-  W->>VC: Onboarding disappear; Timeline load + appear
+  W->>VC: Onboarding disappears, Timeline loads + appears
   UIApp->>SD: resignActive → didEnterBackground → willEnterForeground → didBecomeActive
   UIApp->>SD: openURLContexts(launchlab://lab) → tab 1
 ```
