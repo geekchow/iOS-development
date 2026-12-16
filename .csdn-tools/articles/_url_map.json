@@ -356,6 +356,22 @@
       "column": "iOS Redux 架构实战",
       "published": "2026-12-10",
       "updated": "2026-12-10"
+    },
+    "ios-project-anatomy/00-overview.md": {
+      "src": "ios-project-anatomy/zh/00-overview.md",
+      "articleId": "172499242",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172499242",
+      "title": "00 · Xcode 工程结构解剖：系列导读",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-15"
+    },
+    "ios-project-anatomy/01-why.md": {
+      "src": "ios-project-anatomy/zh/01-why.md",
+      "articleId": "172499342",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172499342",
+      "title": "01 · 工程为什么长这样：逼出 Xcode 工程结构的四个问题",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-15"
     }
   }
 }
