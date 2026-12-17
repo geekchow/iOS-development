@@ -113,4 +113,4 @@ flowchart LR
 - **代码索要了声明里没有提前说明的东西。**在 `Info.plist` 里没写使用说明就调用相机，应用会被直接终止（[5.2（英文）](../05-deep-dives/02-info-plist-and-entitlements.md)）。
 
 ---
-下一篇 → [04 · 贯穿示例（英文）](../04-running-example.md) · 返回[系列导读](00-overview.md)
+下一篇 → [04 · 贯穿示例](04-running-example.md) · 返回[系列导读](00-overview.md)

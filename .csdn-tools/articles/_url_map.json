@@ -372,6 +372,14 @@
       "title": "01 · 工程为什么长这样：逼出 Xcode 工程结构的四个问题",
       "column": "Xcode 工程结构解剖",
       "published": "2026-12-15"
+    },
+    "ios-project-anatomy/03-concept-map.md": {
+      "src": "ios-project-anatomy/zh/03-concept-map.md",
+      "articleId": "172544493",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172544493",
+      "title": "03 · 概念地图：六个核心概念与八个关键角色",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-16"
     }
   }
 }

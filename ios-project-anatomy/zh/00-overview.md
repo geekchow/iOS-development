@@ -66,9 +66,9 @@ AIPowerDict                      ← 项目（project）
 | # | 文章 | 回答的问题 |
 |---|---|---|
 | 1 | [工程为什么长这样](01-why.md) | 是哪些问题逼出了这种结构？ |
-| 2 | [Xcode 项目是什么，不是什么（英文）](../02-what.md) | 「项目」和那些文件夹有什么区别？ |
+| 2 | [Xcode 项目是什么，不是什么](02-what.md) | 「项目」和那些文件夹有什么区别？ |
 | 3 | [概念地图](03-concept-map.md) | 都有哪些部件，各归谁管？ |
-| 4 | [贯穿示例（英文）](../04-running-example.md) | 一次构建、一次查词，各发生了什么？ |
+| 4 | [贯穿示例](04-running-example.md) | 一次构建、一次查词，各发生了什么？ |
 | 5.1 | [Project、Target 与 Scheme（英文）](../05-deep-dives/01-project-targets-and-schemes.md) | 由谁决定构建什么、怎么构建？ |
 | 5.2 | [Info.plist 与 entitlements（英文）](../05-deep-dives/02-info-plist-and-entitlements.md) | 应用如何向系统介绍自己？ |
 | 5.3 | [资源与素材（英文）](../05-deep-dives/03-assets-and-resources.md) | 图片、颜色、字符串和配置放在哪里？ |
