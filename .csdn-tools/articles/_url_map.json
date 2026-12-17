@@ -380,6 +380,22 @@
       "title": "03 · 概念地图：六个核心概念与八个关键角色",
       "column": "Xcode 工程结构解剖",
       "published": "2026-12-16"
+    },
+    "ios-project-anatomy/02-what.md": {
+      "src": "ios-project-anatomy/zh/02-what.md",
+      "articleId": "172617083",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172617083",
+      "title": "02 · Xcode 项目是什么，不是什么：定义、边界与周边生态",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-17"
+    },
+    "ios-project-anatomy/04-running-example.md": {
+      "src": "ios-project-anatomy/zh/04-running-example.md",
+      "articleId": "172617332",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172617332",
+      "title": "04 · 贯穿示例：一次构建、一次查词、一次 UI 测试",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-17"
     }
   }
 }
