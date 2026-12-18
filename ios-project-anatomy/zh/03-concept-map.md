@@ -109,8 +109,8 @@ flowchart LR
 
 有两条边缘路径要记住，深入解析篇里都会追踪：
 
-- **文件在磁盘上，却不在 target 里。**它哪儿都不会被编译，应用表现得就像它不存在一样（[5.1（英文）](../05-deep-dives/01-project-targets-and-schemes.md)）。
-- **代码索要了声明里没有提前说明的东西。**在 `Info.plist` 里没写使用说明就调用相机，应用会被直接终止（[5.2（英文）](../05-deep-dives/02-info-plist-and-entitlements.md)）。
+- **文件在磁盘上，却不在 target 里。**它哪儿都不会被编译，应用表现得就像它不存在一样（[5.1](05-deep-dives/01-project-targets-and-schemes.md)）。
+- **代码索要了声明里没有提前说明的东西。**在 `Info.plist` 里没写使用说明就调用相机，应用会被直接终止（[5.2](05-deep-dives/02-info-plist-and-entitlements.md)）。
 
 ---
 下一篇 → [04 · 贯穿示例](04-running-example.md) · 返回[系列导读](00-overview.md)

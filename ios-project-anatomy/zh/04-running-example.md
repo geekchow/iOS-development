@@ -89,4 +89,4 @@ sequenceDiagram
 不要往上翻：R3 运行的代码在哪个文件夹？R5 呢？是哪个文件让 R6 的 iCloud 同步得以进行？如果你能答出 `Views`、`Services` 和 `AIPowerDict.entitlements`，这张地图就已经立住了，接下来的深入解析会把细节一一填进去。
 
 ---
-下一篇 → [5.1 · Project、Target 与 Scheme（英文）](../05-deep-dives/01-project-targets-and-schemes.md) · 返回[概念地图](03-concept-map.md)
+下一篇 → [05.1 · Project、Target 与 Scheme](05-deep-dives/01-project-targets-and-schemes.md) · 返回[概念地图](03-concept-map.md)
