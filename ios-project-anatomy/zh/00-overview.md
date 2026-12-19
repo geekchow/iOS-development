@@ -71,8 +71,8 @@ AIPowerDict                      ← 项目（project）
 | 4 | [贯穿示例](04-running-example.md) | 一次构建、一次查词，各发生了什么？ |
 | 5.1 | [Project、Target 与 Scheme](05-deep-dives/01-project-targets-and-schemes.md) | 由谁决定构建什么、怎么构建？ |
 | 5.2 | [Info.plist 与 entitlements](05-deep-dives/02-info-plist-and-entitlements.md) | 应用如何向系统介绍自己？ |
-| 5.3 | [资源与素材（英文）](../05-deep-dives/03-assets-and-resources.md) | 图片、颜色、字符串和配置放在哪里？ |
-| 5.4 | [App 文件夹：程序入口（英文）](../05-deep-dives/04-app-entry-point.md) | 我的代码从哪里开始，在那里装配了什么？ |
+| 5.3 | [资源与素材](05-deep-dives/03-assets-and-resources.md) | 图片、颜色、字符串和配置放在哪里？ |
+| 5.4 | [App 文件夹：程序入口](05-deep-dives/04-app-entry-point.md) | 我的代码从哪里开始，在那里装配了什么？ |
 | 5.5 | [Views 与 ViewModels（英文）](../05-deep-dives/05-views-and-viewmodels.md) | 一个页面如何拆成「画」和「决策」两部分？ |
 | 5.6 | [Models、Services 与 Extensions（英文）](../05-deep-dives/06-models-services-extensions.md) | 数据和对外部世界的访问放在哪里？ |
 | 5.7 | [包依赖（英文）](../05-deep-dives/07-package-dependencies.md) | 第三方代码是怎么进来的？ |

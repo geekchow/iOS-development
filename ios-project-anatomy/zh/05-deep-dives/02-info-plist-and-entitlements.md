@@ -120,7 +120,7 @@ codesign -d --entitlements - AIPowerDict.app
 
 **R6.** 保存「serendipity」对应的 `Word` 时，数据库的配置是 `cloudKitDatabase: .private("iCloud.geekchow.aipowerdict")`。`App/AIPowerDictApp.swift` 里的这个字符串必须与 entitlements 中的容器一致。代码负责点名容器，entitlement 负责证明有权使用它。
 
-如果用户点的是扫描（Scan）标签页，第一次访问相机时就会显示 `NSCameraUsageDescription` 的文字。它的译文来自 `Resources/` 里的 `InfoPlist.strings`（见 [5.3（英文）](../../05-deep-dives/03-assets-and-resources.md)）。
+如果用户点的是扫描（Scan）标签页，第一次访问相机时就会显示 `NSCameraUsageDescription` 的文字。它的译文来自 `Resources/` 里的 `InfoPlist.strings`（见 [05.3](03-assets-and-resources.md)）。
 
 ## 故障表现
 
@@ -133,4 +133,4 @@ codesign -d --entitlements - AIPowerDict.app
 | 上传 App Store 因缺少用途说明被拒 | 某个链接进来的 SDK（Software Development Kit，软件开发工具包）引用了受保护的 API（Application Programming Interface，应用程序编程接口），而对应的键没有写。 |
 
 ---
-← [05.1 · Project、Target 与 Scheme](01-project-targets-and-schemes.md) · 下一篇 → [5.3 · 资源与素材（英文）](../../05-deep-dives/03-assets-and-resources.md) · 返回[概念地图](../03-concept-map.md)
+← [05.1 · Project、Target 与 Scheme](01-project-targets-and-schemes.md) · 下一篇 → [05.3 · 资源与素材](03-assets-and-resources.md) · 返回[概念地图](../03-concept-map.md)

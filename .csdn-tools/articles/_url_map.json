@@ -396,6 +396,22 @@
       "title": "04 · 贯穿示例：一次构建、一次查词、一次 UI 测试",
       "column": "Xcode 工程结构解剖",
       "published": "2026-12-17"
+    },
+    "ios-project-anatomy/05-deep-dives/01-project-targets-and-schemes.md": {
+      "src": "ios-project-anatomy/zh/05-deep-dives/01-project-targets-and-schemes.md",
+      "articleId": "172683600",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172683600",
+      "title": "05.1 · Project、Target 与 Scheme：决定构建什么、怎么构建",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-18"
+    },
+    "ios-project-anatomy/05-deep-dives/02-info-plist-and-entitlements.md": {
+      "src": "ios-project-anatomy/zh/05-deep-dives/02-info-plist-and-entitlements.md",
+      "articleId": "172683911",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172683911",
+      "title": "05.2 · Info.plist 与 Entitlements：应用如何向系统自我介绍",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-18"
     }
   }
 }
