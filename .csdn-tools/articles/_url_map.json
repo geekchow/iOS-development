@@ -412,6 +412,22 @@
       "title": "05.2 · Info.plist 与 Entitlements：应用如何向系统自我介绍",
       "column": "Xcode 工程结构解剖",
       "published": "2026-12-18"
+    },
+    "ios-project-anatomy/05-deep-dives/03-assets-and-resources.md": {
+      "src": "ios-project-anatomy/zh/05-deep-dives/03-assets-and-resources.md",
+      "articleId": "172747000",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172747000",
+      "title": "05.3 · 资源与素材：应用包里除代码之外的一切",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-19"
+    },
+    "ios-project-anatomy/05-deep-dives/04-app-entry-point.md": {
+      "src": "ios-project-anatomy/zh/05-deep-dives/04-app-entry-point.md",
+      "articleId": "172747038",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172747038",
+      "title": "05.4 · App 文件夹：程序入口与全局装配",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-19"
     }
   }
 }
