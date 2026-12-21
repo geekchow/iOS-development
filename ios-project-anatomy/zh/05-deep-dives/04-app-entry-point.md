@@ -140,4 +140,4 @@ LookupView(resetToken: lookupResetToken, viewModel: lookupViewModel)
 | 「'main' attribute can only apply to one type in a module」 | target 里有两个 `@main` 类型。 |
 
 ---
-← [05.3 · 资源与素材](03-assets-and-resources.md) · 下一篇 → [5.5 · Views 与 ViewModels（英文）](../../05-deep-dives/05-views-and-viewmodels.md) · 返回[概念地图](../03-concept-map.md)
+← [05.3 · 资源与素材](03-assets-and-resources.md) · 下一篇 → [05.5 · Views 与 ViewModels](05-views-and-viewmodels.md) · 返回[概念地图](../03-concept-map.md)
