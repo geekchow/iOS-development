@@ -428,6 +428,22 @@
       "title": "05.4 · App 文件夹：程序入口与全局装配",
       "column": "Xcode 工程结构解剖",
       "published": "2026-12-19"
+    },
+    "ios-project-anatomy/05-deep-dives/05-views-and-viewmodels.md": {
+      "src": "ios-project-anatomy/zh/05-deep-dives/05-views-and-viewmodels.md",
+      "articleId": "172834369",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172834369",
+      "title": "05.5 · Views 与 ViewModels：一个界面的两半",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-21"
+    },
+    "ios-project-anatomy/05-deep-dives/06-models-services-extensions.md": {
+      "src": "ios-project-anatomy/zh/05-deep-dives/06-models-services-extensions.md",
+      "articleId": "172834428",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172834428",
+      "title": "05.6 · Models、Services 与 Extensions：代码的底层",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-21"
     }
   }
 }

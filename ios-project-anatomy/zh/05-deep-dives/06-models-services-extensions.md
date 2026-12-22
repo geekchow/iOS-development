@@ -184,4 +184,4 @@ usage.recordLookup()
 | 某个服务需要用到视图 | 依赖箭头指反了。服务应该返回数据或抛出错误，由 view model 决定显示什么。 |
 
 ---
-← [05.5 · Views 与 ViewModels](05-views-and-viewmodels.md) · 下一篇 → [5.7 · 包依赖（英文）](../../05-deep-dives/07-package-dependencies.md) · 返回[概念地图](../03-concept-map.md)
+← [05.5 · Views 与 ViewModels](05-views-and-viewmodels.md) · 下一篇 → [05.7 · Package Dependencies](07-package-dependencies.md) · 返回[概念地图](../03-concept-map.md)

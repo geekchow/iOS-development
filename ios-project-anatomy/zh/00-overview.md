@@ -75,8 +75,8 @@ AIPowerDict                      ← 项目（project）
 | 5.4 | [App 文件夹：程序入口](05-deep-dives/04-app-entry-point.md) | 我的代码从哪里开始，在那里装配了什么？ |
 | 5.5 | [Views 与 ViewModels](05-deep-dives/05-views-and-viewmodels.md) | 一个页面如何拆成「画」和「决策」两部分？ |
 | 5.6 | [Models、Services 与 Extensions](05-deep-dives/06-models-services-extensions.md) | 数据和对外部世界的访问放在哪里？ |
-| 5.7 | [包依赖（英文）](../05-deep-dives/07-package-dependencies.md) | 第三方代码是怎么进来的？ |
-| 5.8 | [产物与测试（英文）](../05-deep-dives/08-products-and-tests.md) | 最后产出什么，又怎么测试？ |
+| 5.7 | [包依赖](05-deep-dives/07-package-dependencies.md) | 第三方代码是怎么进来的？ |
+| 5.8 | [产物与测试](05-deep-dives/08-products-and-tests.md) | 最后产出什么，又怎么测试？ |
 | 6 | [完整演练（英文）](../06-walkthrough.md) | 一次构建加一次查词，从头到尾、完整深度 |
 | 7 | [常见陷阱与下一步（英文）](../07-next-steps.md) | 常见错误，以及接下来该看什么 |
 
