@@ -120,4 +120,4 @@ AIPowerDict.app/
 | 应用体积或启动耗时变大 | 每个依赖都有成本。添加之前先测量。 |
 
 ---
-← [05.6 · Models、Services 与 Extensions](06-models-services-extensions.md) · 下一篇 → [5.8 · 产物与测试（英文）](../../05-deep-dives/08-products-and-tests.md) · 返回[概念地图](../03-concept-map.md)
+← [05.6 · Models、Services 与 Extensions](06-models-services-extensions.md) · 下一篇 → [05.8 · 产物与测试](08-products-and-tests.md) · 返回[概念地图](../03-concept-map.md)

@@ -444,6 +444,22 @@
       "title": "05.6 · Models、Services 与 Extensions：代码的底层",
       "column": "Xcode 工程结构解剖",
       "published": "2026-12-21"
+    },
+    "ios-project-anatomy/05-deep-dives/07-package-dependencies.md": {
+      "src": "ios-project-anatomy/zh/05-deep-dives/07-package-dependencies.md",
+      "articleId": "172893479",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172893479",
+      "title": "05.7 · Package Dependencies：第三方代码如何进入应用",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-22"
+    },
+    "ios-project-anatomy/05-deep-dives/08-products-and-tests.md": {
+      "src": "ios-project-anatomy/zh/05-deep-dives/08-products-and-tests.md",
+      "articleId": "172893508",
+      "url": "https://blog.csdn.net/PhilZhou/article/details/172893508",
+      "title": "05.8 · Products 与 Tests：构建产物与 UI 测试",
+      "column": "Xcode 工程结构解剖",
+      "published": "2026-12-22"
     }
   }
 }

@@ -153,4 +153,4 @@ func testTraditionalChineseAutoDetected_zhTW() {
 | 仅供测试的代码路径被打包进了正式应用 | 启动参数钩子会被编译进 Release 构建。要么让它们保持无害，要么用 `#if DEBUG` 包起来。 |
 
 ---
-← [05.7 · Package Dependencies](07-package-dependencies.md) · 下一篇 → [06 · 完整演练（英文）](../../06-walkthrough.md) · 返回[概念地图](../03-concept-map.md)
+← [05.7 · Package Dependencies](07-package-dependencies.md) · 下一篇 → [06 · 完整演练](../06-walkthrough.md) · 返回[概念地图](../03-concept-map.md)
